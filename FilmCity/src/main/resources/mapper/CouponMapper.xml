@@ -1,0 +1,60 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.filmcity.mapper.CouponMapper">
+
+    <select id="selectAll" resultType="com.example.filmcity.entity.Coupon">
+        select * from `coupon`
+        <where>
+            <if test="name != null"> and name like concat('%', #{name}, '%')</if>
+        </where>
+    </select>
+
+    <delete id="deleteById">
+        delete from `coupon`
+        where id = #{id}
+    </delete>
+
+    <!-- insert into coupon (couponname, password, ...) values ('coupon', 'coupon', ...) -->
+    <insert id="insert" parameterType="com.example.filmcity.entity.Coupon" useGeneratedKeys="true">
+        insert into `coupon`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="minAmount != null">min_amount,</if>
+            <if test="discountAmount != null">discount_amount,</if>
+            <if test="points != null">points,</if>
+            <if test="expireDays != null">expire_days,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="minAmount != null">#{minAmount},</if>
+            <if test="discountAmount != null">#{discountAmount},</if>
+            <if test="points != null">#{points},</if>
+            <if test="expireDays != null">#{expireDays},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.filmcity.entity.Coupon">
+        update `coupon`
+        <set>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="minAmount != null">
+                min_amount = #{minAmount},
+            </if>
+            <if test="discountAmount != null">
+                discount_amount = #{discountAmount},
+            </if>
+            <if test="points != null">
+                points = #{points},
+            </if>
+            <if test="expireDays != null">
+                expire_days = #{expireDays},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>

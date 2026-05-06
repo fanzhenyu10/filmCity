@@ -1,0 +1,43 @@
+# 复制本文件为 application.yml 后填写真实配置（application.yml 已被 .gitignore 忽略）
+server:
+  port: 9092
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: YOUR_MYSQL_PASSWORD
+    url: jdbc:mysql://localhost:3306/film_city_db?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 5000ms
+      password:
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+  servlet:
+    multipart:
+      max-file-size: 1000MB
+      max-request-size: 1000MB
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mapper/*.xml
+
+fileBaseUrl: http://localhost:${server.port}
+
+alipay:
+  gatewayUrl: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  appId: YOUR_SANDBOX_APP_ID
+  privateKey: YOUR_APP_PRIVATE_KEY_PEM_ONE_LINE
+  publicKey: YOUR_ALIPAY_PUBLIC_KEY_PEM_ONE_LINE
+  notifyUrl: https://your-api-domain.com/alipay/notify
+  returnUrl: https://your-frontend-domain.com/front/person

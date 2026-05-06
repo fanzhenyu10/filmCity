@@ -1,0 +1,50 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.filmcity.mapper.UserCouponMapper">
+
+    <select id="selectAll" resultType="com.example.filmcity.entity.UserCoupon">
+        select user_coupon.*, coupon.name as couponName ,coupon.min_amount as couponMin,coupon.discount_amount as couponDiscount from `user_coupon`
+        left join coupon on user_coupon.coupon_id = coupon.id
+        <where>
+            <if test="couponName != null"> and coupon.name like concat('%', #{couponName}, '%')</if>
+            <if test="couponId != null"> and user_coupon.coupon_id = #{couponId}</if>
+            <if test="userId != null"> and user_coupon.user_id = #{userId}</if>
+        </where>
+        order by id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `user_coupon`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.filmcity.entity.UserCoupon" useGeneratedKeys="true">
+        insert into `user_coupon`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="couponId != null">coupon_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="getTime != null">get_time,</if>
+            <if test="expireTime != null">expire_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="couponId != null">#{couponId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="getTime != null">#{getTime},</if>
+            <if test="expireTime != null">#{expireTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.filmcity.entity.UserCoupon">
+        update `user_coupon`
+        <set>
+            <if test="name != null">
+                expireTime = #{expireTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>
